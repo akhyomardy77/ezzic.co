@@ -8,6 +8,7 @@ import { NotificationsDrawer } from './components/NotificationsDrawer';
 import { OrdersModal } from './components/OrdersModal';
 import { AuthModal } from './components/AuthModal';
 import { AdminDashboard } from './components/AdminDashboard';
+import { WhatsAppWidget } from './components/WhatsAppWidget';
 import type {
   AppNotification,
   AuthUser,
@@ -353,6 +354,46 @@ export default function App() {
     }
   };
 
+  const handleRateProduct = async (productId: string, stars: number) => {
+    setProducts((prev) =>
+      prev.map((p) => {
+        if (p.id !== productId) return p;
+        const currRating = typeof p.rating === 'number' ? p.rating : 4.9;
+        const currCount = typeof p.reviewCount === 'number' ? p.reviewCount : 20;
+        const nextCount = currCount + 1;
+        const nextRating = Math.round(((currRating * currCount + stars) / nextCount) * 10) / 10;
+        return { ...p, rating: Math.min(5, Math.max(1, nextRating)), reviewCount: nextCount };
+      })
+    );
+    setSelectedProduct((curr) => {
+      if (!curr || curr.id !== productId) return curr;
+      const currRating = typeof curr.rating === 'number' ? curr.rating : 4.9;
+      const currCount = typeof curr.reviewCount === 'number' ? curr.reviewCount : 20;
+      const nextCount = currCount + 1;
+      const nextRating = Math.round(((currRating * currCount + stars) / nextCount) * 10) / 10;
+      return { ...curr, rating: Math.min(5, Math.max(1, nextRating)), reviewCount: nextCount };
+    });
+    showToast('Terima Kasih', `Anda memberi rating ${stars} bintang.`);
+
+    try {
+      const res = await fetch(`/api/products/${productId}/rate`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ stars }),
+      });
+      if (res.ok && (res.headers.get('content-type') ?? '').includes('application/json')) {
+        const data = (await res.json()) as { product?: Product };
+        if (data.product) {
+          const updated = { ...data.product, image: resolveAssetUrl(data.product.image) };
+          setProducts((prev) => prev.map((p) => (p.id === productId ? updated : p)));
+          setSelectedProduct((curr) => (curr && curr.id === productId ? updated : curr));
+        }
+      }
+    } catch {
+      // Static mode keeps optimistic rating
+    }
+  };
+
   const cartCount = useMemo(
     () => cart.reduce((sum, item) => sum + item.quantity, 0),
     [cart]
@@ -412,6 +453,7 @@ export default function App() {
             selectedProduct={selectedProduct}
             onSelectProduct={setSelectedProduct}
             onAddToCart={handleAddToCart}
+            onRateProduct={handleRateProduct}
           />
         )}
 
@@ -470,7 +512,7 @@ export default function App() {
         <div
           role="status"
           aria-live="polite"
-          className="fixed bottom-16 md:bottom-6 right-4 sm:right-6 z-50 max-w-sm bg-[#141414] border border-[#f7f1e1]/40 p-4 shadow-2xl flex items-start gap-3"
+          className="fixed bottom-[118px] md:bottom-[72px] right-4 sm:right-6 z-50 max-w-sm bg-[#141414] border border-[#f7f1e1]/40 p-4 shadow-2xl flex items-start gap-3"
         >
           <Bell className="w-4 h-4 text-[#f7f1e1] shrink-0 mt-0.5" />
           <div className="flex-1 min-w-0">
@@ -487,6 +529,9 @@ export default function App() {
           </button>
         </div>
       )}
+
+      {/* Compact WhatsApp Chat Widget */}
+      <WhatsAppWidget />
 
       {/* Drawers & Modals */}
       <CartCheckoutDrawer

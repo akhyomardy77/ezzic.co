@@ -1,0 +1,720 @@
+{
+  "users": [],
+  "products": [
+    {
+      "id": "prod-fasion-koko",
+      "sku": "EZZ-FSN-001",
+      "name": "Koko Modern Mandarin Slate",
+      "category": "Fasion",
+      "price": 289000,
+      "costPrice": 145000,
+      "stock": 24,
+      "description": "Koko modern potongan clean-fit berbahan katun Jepang premium yang sejuk, ringan, dan rapi sepanjang hari untuk kerja maupun acara formal.",
+      "image": "/src/assets/images/product_fasion_koko_1795907585037.jpg",
+      "sizes": [
+        "S",
+        "M",
+        "L",
+        "XL"
+      ],
+      "colors": [
+        {
+          "name": "Abu Gelap",
+          "hex": "#3f4652",
+          "filter": "grayscale(25%) contrast(1.05)"
+        },
+        {
+          "name": "Krem",
+          "hex": "#f7efd2",
+          "filter": "sepia(18%) brightness(1.06)"
+        }
+      ],
+      "active": true,
+      "rating": 4.9,
+      "reviewCount": 48,
+      "featuredSlot": "fasion",
+      "createdAt": "2026-11-30T23:28:17.001Z"
+    },
+    {
+      "id": "prod-gamis-noir",
+      "sku": "EZZ-GMS-002",
+      "name": "Gamis Arab Noir Minimalis",
+      "category": "Gamis Arab",
+      "price": 449000,
+      "costPrice": 225000,
+      "stock": 18,
+      "description": "Thobe gamis Arab potongan modern warna hitam pekat dengan kerah tegak tersembunyi, saku samping simetris, dan bahan anti-kusut.",
+      "image": "/src/assets/images/product_gamis_black_1795907584737.jpg",
+      "sizes": [
+        "M",
+        "L",
+        "XL",
+        "XXL"
+      ],
+      "colors": [
+        {
+          "name": "Hitam Pekat",
+          "hex": "#181818",
+          "filter": "brightness(0.88) contrast(1.15)"
+        },
+        {
+          "name": "Abu Tua",
+          "hex": "#595959",
+          "filter": "grayscale(55%) brightness(1.05)"
+        }
+      ],
+      "active": true,
+      "rating": 5,
+      "reviewCount": 64,
+      "featuredSlot": "gamis-left",
+      "createdAt": "2026-11-30T23:28:17.001Z"
+    },
+    {
+      "id": "prod-gamis-ivory",
+      "sku": "EZZ-GMS-003",
+      "name": "Gamis Arab Ivory Signature",
+      "category": "Gamis Arab",
+      "price": 479000,
+      "costPrice": 240000,
+      "stock": 14,
+      "description": "Gamis Arab putih gading elegan dengan detail jahitan geometris halus di bagian plaket kerah. Nyaman untuk ibadah dan momen spesial.",
+      "image": "/src/assets/images/product_gamis_white_1795907586079.jpg",
+      "sizes": [
+        "M",
+        "L",
+        "XL"
+      ],
+      "colors": [
+        {
+          "name": "Putih Gading",
+          "hex": "#f5f5f5",
+          "filter": "brightness(1.06) contrast(1.02)"
+        },
+        {
+          "name": "Hitam",
+          "hex": "#141414",
+          "filter": "invert(0.88) hue-rotate(180deg) contrast(1.1)"
+        }
+      ],
+      "active": true,
+      "rating": 4.9,
+      "reviewCount": 39,
+      "featuredSlot": "gamis-right",
+      "createdAt": "2026-11-30T23:28:17.001Z"
+    },
+    {
+      "id": "prod-kurta-olive",
+      "sku": "EZZ-KRT-004",
+      "name": "Kurta Linen Olive & Peci Set",
+      "category": "Kurta",
+      "price": 359000,
+      "costPrice": 180000,
+      "stock": 4,
+      "description": "Setelan kurta dua-warna olive dan pasir berbahan linen slub lembut, hadir lengkap dengan peci rajut minimalis.",
+      "image": "/src/assets/images/product_kurta_olive_1795907585665.jpg",
+      "sizes": [
+        "S",
+        "M",
+        "L",
+        "XL"
+      ],
+      "colors": [
+        {
+          "name": "Olive Sand",
+          "hex": "#4a5340",
+          "filter": "none"
+        },
+        {
+          "name": "Charcoal",
+          "hex": "#262626",
+          "filter": "grayscale(70%) brightness(0.95)"
+        }
+      ],
+      "active": true,
+      "rating": 4.8,
+      "reviewCount": 27,
+      "createdAt": "2026-11-30T23:28:17.001Z"
+    },
+    {
+      "id": "prod-kurta-architect",
+      "sku": "EZZ-KRT-005",
+      "name": "Kurta Asimetris Concrete",
+      "category": "Kurta",
+      "price": 389000,
+      "costPrice": 195000,
+      "stock": 11,
+      "description": "Kurta panjang potongan asimetris bergaya modest streetwear untuk tampilan harian yang tegas namun tetap syari.",
+      "image": "/src/assets/images/ezzic_hero_2_1795907583716.jpg",
+      "sizes": [
+        "M",
+        "L",
+        "XL"
+      ],
+      "colors": [
+        {
+          "name": "Graphite",
+          "hex": "#383a3f",
+          "filter": "none"
+        },
+        {
+          "name": "Sand",
+          "hex": "#d8ceb8",
+          "filter": "sepia(22%) brightness(1.08)"
+        }
+      ],
+      "active": true,
+      "rating": 4.8,
+      "reviewCount": 19,
+      "createdAt": "2026-11-30T23:28:17.001Z"
+    },
+    {
+      "id": "prod-thobe-sand",
+      "sku": "EZZ-GMS-006",
+      "name": "Thobe Linen Cream Dusk",
+      "category": "Gamis Arab",
+      "price": 519000,
+      "costPrice": 265000,
+      "stock": 3,
+      "description": "Jubah thobe linen berstruktur ringan dengan warna krem hangat dan manset kancing minimalis untuk kenyamanan tropis.",
+      "image": "/src/assets/images/ezzic_hero_3_1795907584401.jpg",
+      "sizes": [
+        "M",
+        "L",
+        "XL"
+      ],
+      "colors": [
+        {
+          "name": "Cream Linen",
+          "hex": "#ebe3cf",
+          "filter": "none"
+        },
+        {
+          "name": "Espresso",
+          "hex": "#3b3026",
+          "filter": "brightness(0.75) contrast(1.15)"
+        }
+      ],
+      "active": true,
+      "rating": 4.9,
+      "reviewCount": 31,
+      "createdAt": "2026-11-30T23:28:17.001Z"
+    },
+    {
+      "id": "prod-peci-rajut",
+      "sku": "EZZ-AKS-007",
+      "name": "Peci Woven Breathable Onyx",
+      "category": "Aksesoris",
+      "price": 89000,
+      "costPrice": 35000,
+      "stock": 36,
+      "description": "Peci tenun berpori dengan konstruksi kokoh yang menjaga sirkulasi udara tetap sejuk dan nyaman dipakai seharian.",
+      "image": "/src/assets/images/product_kurta_olive_1795907585665.jpg",
+      "sizes": [
+        "All Size"
+      ],
+      "colors": [
+        {
+          "name": "Onyx",
+          "hex": "#141414",
+          "filter": "contrast(1.15)"
+        },
+        {
+          "name": "Olive",
+          "hex": "#4f5945",
+          "filter": "sepia(15%)"
+        }
+      ],
+      "active": true,
+      "rating": 4.7,
+      "reviewCount": 53,
+      "createdAt": "2026-11-30T23:28:17.001Z"
+    },
+    {
+      "id": "prod-koko-essential",
+      "sku": "EZZ-FSN-008",
+      "name": "Koko Oversized Monochrome",
+      "category": "Fasion",
+      "price": 319000,
+      "costPrice": 160000,
+      "stock": 15,
+      "description": "Koko kasual berlengan panjang dengan saku tersembunyi dan siluet modern untuk dipadukan dengan celana chino maupun denim.",
+      "image": "/src/assets/images/ezzic_hero_1.png",
+      "sizes": [
+        "S",
+        "M",
+        "L",
+        "XL"
+      ],
+      "colors": [
+        {
+          "name": "Obsidian",
+          "hex": "#1d1d1d",
+          "filter": "none"
+        },
+        {
+          "name": "Stone",
+          "hex": "#d4d0c5",
+          "filter": "brightness(1.12)"
+        }
+      ],
+      "active": true,
+      "rating": 4.9,
+      "reviewCount": 22,
+      "createdAt": "2026-11-30T23:28:17.001Z"
+    }
+  ],
+  "orders": [
+    {
+      "id": "ord-seed-1",
+      "orderNumber": "EZZ-261111",
+      "userId": null,
+      "clientId": "seed-client-1",
+      "customerName": "Fauzan Pratama",
+      "customerEmail": "fauzan.pratama@mail.id",
+      "customerPhone": "081290010001",
+      "shippingAddress": "Jl. Merdeka Raya No. 15",
+      "city": "Jakarta Selatan",
+      "shippingMethod": "reguler",
+      "subtotal": 449000,
+      "shippingFee": 18000,
+      "discount": 0,
+      "total": 467000,
+      "status": "completed",
+      "paymentMethod": "QRIS",
+      "invoice": {
+        "invoiceId": "INV-EZZ-261111",
+        "method": "QRIS",
+        "amount": 467000,
+        "status": "SETTLED",
+        "qrPayload": "000201010212EZZIC1",
+        "expiresAt": "2026-11-25T23:20:00.000Z",
+        "settledAt": "2026-11-24T10:20:00.000Z",
+        "gatewayRef": "AUTO-GW-1001"
+      },
+      "trackingNumber": "JNE-EZZ-88101",
+      "items": [
+        {
+          "productId": "prod-gamis-noir",
+          "name": "Gamis Arab Noir Minimalis",
+          "category": "Gamis Arab",
+          "size": "L",
+          "colorName": "Signature",
+          "unitPrice": 449000,
+          "quantity": 1,
+          "lineTotal": 449000
+        }
+      ],
+      "createdAt": "2026-11-24T10:20:00.000Z",
+      "updatedAt": "2026-11-24T10:20:00.000Z"
+    },
+    {
+      "id": "ord-seed-2",
+      "orderNumber": "EZZ-261112",
+      "userId": null,
+      "clientId": "seed-client-2",
+      "customerName": "Hendra Wijaya",
+      "customerEmail": "hendra.wijaya@mail.id",
+      "customerPhone": "081290010002",
+      "shippingAddress": "Jl. Merdeka Raya No. 18",
+      "city": "Bandung",
+      "shippingMethod": "reguler",
+      "subtotal": 578000,
+      "shippingFee": 0,
+      "discount": 0,
+      "total": 578000,
+      "status": "completed",
+      "paymentMethod": "VA_BCA",
+      "invoice": {
+        "invoiceId": "INV-EZZ-261112",
+        "method": "VA_BCA",
+        "amount": 578000,
+        "status": "SETTLED",
+        "vaNumber": "88010812900102",
+        "expiresAt": "2026-11-26T23:20:00.000Z",
+        "settledAt": "2026-11-25T11:20:00.000Z",
+        "gatewayRef": "AUTO-GW-1002"
+      },
+      "trackingNumber": "JNE-EZZ-88102",
+      "items": [
+        {
+          "productId": "prod-fasion-koko",
+          "name": "Koko Modern Mandarin Slate",
+          "category": "Fasion",
+          "size": "L",
+          "colorName": "Signature",
+          "unitPrice": 289000,
+          "quantity": 2,
+          "lineTotal": 578000
+        }
+      ],
+      "createdAt": "2026-11-25T11:20:00.000Z",
+      "updatedAt": "2026-11-25T11:20:00.000Z"
+    },
+    {
+      "id": "ord-seed-3",
+      "orderNumber": "EZZ-261113",
+      "userId": null,
+      "clientId": "seed-client-3",
+      "customerName": "Rizky Hidayat",
+      "customerEmail": "rizky.hidayat@mail.id",
+      "customerPhone": "081290010003",
+      "shippingAddress": "Jl. Merdeka Raya No. 21",
+      "city": "Surabaya",
+      "shippingMethod": "reguler",
+      "subtotal": 958000,
+      "shippingFee": 0,
+      "discount": 0,
+      "total": 958000,
+      "status": "completed",
+      "paymentMethod": "EWALLET_GOPAY",
+      "invoice": {
+        "invoiceId": "INV-EZZ-261113",
+        "method": "EWALLET_GOPAY",
+        "amount": 958000,
+        "status": "SETTLED",
+        "expiresAt": "2026-11-27T23:20:00.000Z",
+        "settledAt": "2026-11-26T12:20:00.000Z",
+        "gatewayRef": "AUTO-GW-1003"
+      },
+      "trackingNumber": "JNE-EZZ-88103",
+      "items": [
+        {
+          "productId": "prod-gamis-ivory",
+          "name": "Gamis Arab Ivory Signature",
+          "category": "Gamis Arab",
+          "size": "L",
+          "colorName": "Signature",
+          "unitPrice": 479000,
+          "quantity": 2,
+          "lineTotal": 958000
+        }
+      ],
+      "createdAt": "2026-11-26T12:20:00.000Z",
+      "updatedAt": "2026-11-26T12:20:00.000Z"
+    },
+    {
+      "id": "ord-seed-4",
+      "orderNumber": "EZZ-261114",
+      "userId": null,
+      "clientId": "seed-client-4",
+      "customerName": "Ilham Ramadhan",
+      "customerEmail": "ilham.ramadhan@mail.id",
+      "customerPhone": "081290010004",
+      "shippingAddress": "Jl. Merdeka Raya No. 24",
+      "city": "Yogyakarta",
+      "shippingMethod": "reguler",
+      "subtotal": 718000,
+      "shippingFee": 0,
+      "discount": 0,
+      "total": 718000,
+      "status": "shipped",
+      "paymentMethod": "QRIS",
+      "invoice": {
+        "invoiceId": "INV-EZZ-261114",
+        "method": "QRIS",
+        "amount": 718000,
+        "status": "SETTLED",
+        "qrPayload": "000201010212EZZIC4",
+        "expiresAt": "2026-11-28T23:20:00.000Z",
+        "settledAt": "2026-11-27T13:20:00.000Z",
+        "gatewayRef": "AUTO-GW-1004"
+      },
+      "trackingNumber": "JNE-EZZ-88104",
+      "items": [
+        {
+          "productId": "prod-kurta-olive",
+          "name": "Kurta Linen Olive & Peci Set",
+          "category": "Kurta",
+          "size": "L",
+          "colorName": "Signature",
+          "unitPrice": 359000,
+          "quantity": 2,
+          "lineTotal": 718000
+        }
+      ],
+      "createdAt": "2026-11-27T13:20:00.000Z",
+      "updatedAt": "2026-11-27T13:20:00.000Z"
+    },
+    {
+      "id": "ord-seed-5",
+      "orderNumber": "EZZ-261115",
+      "userId": null,
+      "clientId": "seed-client-5",
+      "customerName": "Bagas Saputra",
+      "customerEmail": "bagas.saputra@mail.id",
+      "customerPhone": "081290010005",
+      "shippingAddress": "Jl. Merdeka Raya No. 27",
+      "city": "Bekasi",
+      "shippingMethod": "reguler",
+      "subtotal": 519000,
+      "shippingFee": 0,
+      "discount": 0,
+      "total": 519000,
+      "status": "shipped",
+      "paymentMethod": "VA_MANDIRI",
+      "invoice": {
+        "invoiceId": "INV-EZZ-261115",
+        "method": "VA_MANDIRI",
+        "amount": 519000,
+        "status": "SETTLED",
+        "vaNumber": "88010812900105",
+        "expiresAt": "2026-11-29T23:20:00.000Z",
+        "settledAt": "2026-11-28T14:20:00.000Z",
+        "gatewayRef": "AUTO-GW-1005"
+      },
+      "trackingNumber": "JNE-EZZ-88105",
+      "items": [
+        {
+          "productId": "prod-thobe-sand",
+          "name": "Thobe Linen Cream Dusk",
+          "category": "Gamis Arab",
+          "size": "L",
+          "colorName": "Signature",
+          "unitPrice": 519000,
+          "quantity": 1,
+          "lineTotal": 519000
+        }
+      ],
+      "createdAt": "2026-11-28T14:20:00.000Z",
+      "updatedAt": "2026-11-28T14:20:00.000Z"
+    },
+    {
+      "id": "ord-seed-6",
+      "orderNumber": "EZZ-261116",
+      "userId": null,
+      "clientId": "seed-client-6",
+      "customerName": "Ahmad Zaki",
+      "customerEmail": "ahmad.zaki@mail.id",
+      "customerPhone": "081290010006",
+      "shippingAddress": "Jl. Merdeka Raya No. 30",
+      "city": "Depok",
+      "shippingMethod": "reguler",
+      "subtotal": 867000,
+      "shippingFee": 0,
+      "discount": 0,
+      "total": 867000,
+      "status": "processing",
+      "paymentMethod": "QRIS",
+      "invoice": {
+        "invoiceId": "INV-EZZ-261116",
+        "method": "QRIS",
+        "amount": 867000,
+        "status": "SETTLED",
+        "qrPayload": "000201010212EZZIC6",
+        "expiresAt": "2026-11-29T23:20:00.000Z",
+        "settledAt": "2026-11-28T15:20:00.000Z",
+        "gatewayRef": "AUTO-GW-1006"
+      },
+      "items": [
+        {
+          "productId": "prod-fasion-koko",
+          "name": "Koko Modern Mandarin Slate",
+          "category": "Fasion",
+          "size": "L",
+          "colorName": "Signature",
+          "unitPrice": 289000,
+          "quantity": 3,
+          "lineTotal": 867000
+        }
+      ],
+      "createdAt": "2026-11-28T15:20:00.000Z",
+      "updatedAt": "2026-11-28T15:20:00.000Z"
+    },
+    {
+      "id": "ord-seed-7",
+      "orderNumber": "EZZ-261117",
+      "userId": null,
+      "clientId": "seed-client-7",
+      "customerName": "Dimas Setiawan",
+      "customerEmail": "dimas.setiawan@mail.id",
+      "customerPhone": "081290010007",
+      "shippingAddress": "Jl. Merdeka Raya No. 33",
+      "city": "Tangerang",
+      "shippingMethod": "reguler",
+      "subtotal": 778000,
+      "shippingFee": 0,
+      "discount": 0,
+      "total": 778000,
+      "status": "paid",
+      "paymentMethod": "VA_BCA",
+      "invoice": {
+        "invoiceId": "INV-EZZ-261117",
+        "method": "VA_BCA",
+        "amount": 778000,
+        "status": "SETTLED",
+        "vaNumber": "88010812900107",
+        "expiresAt": "2026-11-30T23:20:00.000Z",
+        "settledAt": "2026-11-29T09:20:00.000Z",
+        "gatewayRef": "AUTO-GW-1007"
+      },
+      "items": [
+        {
+          "productId": "prod-kurta-architect",
+          "name": "Kurta Asimetris Concrete",
+          "category": "Kurta",
+          "size": "L",
+          "colorName": "Signature",
+          "unitPrice": 389000,
+          "quantity": 2,
+          "lineTotal": 778000
+        }
+      ],
+      "createdAt": "2026-11-29T09:20:00.000Z",
+      "updatedAt": "2026-11-29T09:20:00.000Z"
+    },
+    {
+      "id": "ord-seed-8",
+      "orderNumber": "EZZ-261118",
+      "userId": null,
+      "clientId": "seed-client-8",
+      "customerName": "Naufal Hakim",
+      "customerEmail": "naufal.hakim@mail.id",
+      "customerPhone": "081290010008",
+      "shippingAddress": "Jl. Merdeka Raya No. 36",
+      "city": "Semarang",
+      "shippingMethod": "reguler",
+      "subtotal": 638000,
+      "shippingFee": 0,
+      "discount": 0,
+      "total": 638000,
+      "status": "completed",
+      "paymentMethod": "EWALLET_GOPAY",
+      "invoice": {
+        "invoiceId": "INV-EZZ-261118",
+        "method": "EWALLET_GOPAY",
+        "amount": 638000,
+        "status": "SETTLED",
+        "expiresAt": "2026-11-30T23:20:00.000Z",
+        "settledAt": "2026-11-29T10:20:00.000Z",
+        "gatewayRef": "AUTO-GW-1008"
+      },
+      "trackingNumber": "JNE-EZZ-88108",
+      "items": [
+        {
+          "productId": "prod-koko-essential",
+          "name": "Koko Oversized Monochrome",
+          "category": "Fasion",
+          "size": "L",
+          "colorName": "Signature",
+          "unitPrice": 319000,
+          "quantity": 2,
+          "lineTotal": 638000
+        }
+      ],
+      "createdAt": "2026-11-29T10:20:00.000Z",
+      "updatedAt": "2026-11-29T10:20:00.000Z"
+    },
+    {
+      "id": "ord-seed-9",
+      "orderNumber": "EZZ-261119",
+      "userId": null,
+      "clientId": "seed-client-9",
+      "customerName": "Yusuf Maulana",
+      "customerEmail": "yusuf.maulana@mail.id",
+      "customerPhone": "081290010009",
+      "shippingAddress": "Jl. Merdeka Raya No. 39",
+      "city": "Jakarta Pusat",
+      "shippingMethod": "reguler",
+      "subtotal": 898000,
+      "shippingFee": 0,
+      "discount": 0,
+      "total": 898000,
+      "status": "paid",
+      "paymentMethod": "QRIS",
+      "invoice": {
+        "invoiceId": "INV-EZZ-261119",
+        "method": "QRIS",
+        "amount": 898000,
+        "status": "SETTLED",
+        "qrPayload": "000201010212EZZIC9",
+        "expiresAt": "2026-11-30T23:20:00.000Z",
+        "settledAt": "2026-11-30T11:20:00.000Z",
+        "gatewayRef": "AUTO-GW-1009"
+      },
+      "items": [
+        {
+          "productId": "prod-gamis-noir",
+          "name": "Gamis Arab Noir Minimalis",
+          "category": "Gamis Arab",
+          "size": "L",
+          "colorName": "Signature",
+          "unitPrice": 449000,
+          "quantity": 2,
+          "lineTotal": 898000
+        }
+      ],
+      "createdAt": "2026-11-30T11:20:00.000Z",
+      "updatedAt": "2026-11-30T11:20:00.000Z"
+    },
+    {
+      "id": "ord-seed-10",
+      "orderNumber": "EZZ-261120",
+      "userId": null,
+      "clientId": "seed-client-10",
+      "customerName": "Tariq Alamsyah",
+      "customerEmail": "tariq.alamsyah@mail.id",
+      "customerPhone": "081290010010",
+      "shippingAddress": "Jl. Merdeka Raya No. 42",
+      "city": "Bogor",
+      "shippingMethod": "reguler",
+      "subtotal": 267000,
+      "shippingFee": 18000,
+      "discount": 0,
+      "total": 285000,
+      "status": "pending_payment",
+      "paymentMethod": "COD",
+      "invoice": {
+        "invoiceId": "INV-EZZ-261120",
+        "method": "COD",
+        "amount": 285000,
+        "status": "PENDING",
+        "expiresAt": "2026-11-30T23:20:00.000Z"
+      },
+      "items": [
+        {
+          "productId": "prod-peci-rajut",
+          "name": "Peci Woven Breathable Onyx",
+          "category": "Aksesoris",
+          "size": "L",
+          "colorName": "Signature",
+          "unitPrice": 89000,
+          "quantity": 3,
+          "lineTotal": 267000
+        }
+      ],
+      "createdAt": "2026-11-30T12:20:00.000Z",
+      "updatedAt": "2026-11-30T12:20:00.000Z"
+    }
+  ],
+  "notifications": [
+    {
+      "id": "notif-seed-1",
+      "recipientScope": "all",
+      "title": "Koleksi Moslem Wear Terbaru Tersedia",
+      "message": "Gunakan kode promo EZZIC10 saat checkout untuk diskon 10% semua produk.",
+      "type": "order",
+      "read": false,
+      "createdAt": "2026-11-30T08:20:00.000Z"
+    }
+  ],
+  "slides": [
+    {
+      "id": "slide-1",
+      "title": "Koleksi Utama Moslem Wear",
+      "desktopImage": "/src/assets/images/ezzic_hero_1.png",
+      "mobileImage": "/src/assets/images/ezzic_hero_1.png"
+    },
+    {
+      "id": "slide-2",
+      "title": "Kurta & Koko Modern",
+      "desktopImage": "/src/assets/images/ezzic_hero_2_1795907583716.jpg",
+      "mobileImage": "/src/assets/images/ezzic_hero_2_1795907583716.jpg"
+    },
+    {
+      "id": "slide-3",
+      "title": "Gamis Arab Minimalis",
+      "desktopImage": "/src/assets/images/ezzic_hero_3_1795907584401.jpg",
+      "mobileImage": "/src/assets/images/ezzic_hero_3_1795907584401.jpg"
+    }
+  ]
+}

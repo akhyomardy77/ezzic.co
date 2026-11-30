@@ -30,6 +30,24 @@ export function formatIDR(amount: number): string {
   return `Rp ${safe.toLocaleString('id-ID')}`;
 }
 
+export function buildWhatsAppUrl(phone: string, message: string): string {
+  const digits = (phone ?? '').replace(/\D/g, '');
+  let normalized = digits;
+  if (normalized.startsWith('0')) {
+    normalized = `62${normalized.slice(1)}`;
+  } else if (normalized && !normalized.startsWith('62')) {
+    normalized = `62${normalized}`;
+  }
+  const encodedText = encodeURIComponent((message ?? '').trim());
+  return encodedText ? `https://wa.me/${normalized}?text=${encodedText}` : `https://wa.me/${normalized}`;
+}
+
+export function normalizeRating(rating?: number): number {
+  if (typeof rating !== 'number' || !Number.isFinite(rating)) return 4.9;
+  const clamped = Math.min(5, Math.max(1, rating));
+  return Math.round(clamped * 10) / 10;
+}
+
 export function calculateCartTotals(
   items: Pick<CartItem, 'price' | 'quantity'>[],
   shippingMethod: ShippingMethod = 'reguler',

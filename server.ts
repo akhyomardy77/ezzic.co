@@ -364,6 +364,29 @@ async function bootstrap() {
     });
   });
 
+  app.post('/api/products/:id/rate', (req, res) => {
+    const store = loadStore();
+    const product = store.products.find((p) => p.id === req.params.id && p.active);
+    if (!product) {
+      res.status(404).json({ error: 'Produk tidak ditemukan.' });
+      return;
+    }
+    const { stars } = req.body as { stars?: number };
+    if (typeof stars !== 'number' || !Number.isFinite(stars) || stars < 1 || stars > 5) {
+      res.status(400).json({ error: 'Rating harus antara 1 sampai 5 bintang.' });
+      return;
+    }
+    const currentRating = typeof product.rating === 'number' ? product.rating : 4.9;
+    const currentCount = typeof product.reviewCount === 'number' ? product.reviewCount : 20;
+    const nextCount = currentCount + 1;
+    const nextRating = Math.round(((currentRating * currentCount + stars) / nextCount) * 10) / 10;
+    product.rating = Math.min(5, Math.max(1, nextRating));
+    product.reviewCount = nextCount;
+    saveStore(store);
+    broadcastEvent('products:updated', {}, 'all');
+    res.json({ product });
+  });
+
   app.get('/api/notifications', (req, res) => {
     const store = loadStore();
     const clientId = typeof req.query.clientId === 'string' ? req.query.clientId : '';
@@ -723,6 +746,12 @@ async function bootstrap() {
       return;
     }
 
+    const isAllowedProductImg = (src?: string) =>
+      typeof src === 'string' &&
+      (src.startsWith('/src/assets/') ||
+        src.startsWith('data:image/') ||
+        src.startsWith('https://'));
+
     const product: Product = {
       id: `prod-${crypto.randomUUID().slice(0, 8)}`,
       sku: body.sku?.trim() || `EZZ-${Math.floor(100 + Math.random() * 899)}`,
@@ -731,18 +760,24 @@ async function bootstrap() {
       price: Math.round(body.price),
       costPrice: Math.round(body.costPrice ?? body.price * 0.5),
       stock: Math.max(0, Math.round(body.stock ?? 10)),
-      description: body.description?.trim() || 'Koleksi Moslem Wear modern dari EZZIC.',
-      image:
-        body.image &&
-        (body.image.startsWith('/src/assets/') || body.image.startsWith('data:image/'))
-          ? body.image
-          : '/src/assets/images/product_fasion_koko_1795907585037.jpg',
+      description: body.description?.trim() || 'Koleksi EZZIC Style modern.',
+      image: isAllowedProductImg(body.image)
+        ? body.image!
+        : '/src/assets/images/product_fasion_koko_1795907585037.jpg',
       sizes: Array.isArray(body.sizes) && body.sizes.length > 0 ? body.sizes : ['M', 'L', 'XL'],
       colors:
         Array.isArray(body.colors) && body.colors.length > 0
           ? body.colors
           : [{ name: 'Hitam', hex: '#181818', filter: 'none' }],
       active: body.active ?? true,
+      rating:
+        typeof body.rating === 'number' && body.rating >= 1 && body.rating <= 5
+          ? Math.round(body.rating * 10) / 10
+          : 5.0,
+      reviewCount:
+        typeof body.reviewCount === 'number' && body.reviewCount >= 0
+          ? Math.round(body.reviewCount)
+          : 1,
       createdAt: new Date().toISOString(),
     };
 
@@ -780,9 +815,14 @@ async function bootstrap() {
     if (typeof body.active === 'boolean') {
       product.active = body.active;
     }
+    if (typeof body.rating === 'number' && body.rating >= 1 && body.rating <= 5) {
+      product.rating = Math.round(body.rating * 10) / 10;
+    }
     if (
       typeof body.image === 'string' &&
-      (body.image.startsWith('/src/assets/') || body.image.startsWith('data:image/'))
+      (body.image.startsWith('/src/assets/') ||
+        body.image.startsWith('data:image/') ||
+        body.image.startsWith('https://'))
     ) {
       product.image = body.image;
     }

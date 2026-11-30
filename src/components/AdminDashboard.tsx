@@ -1,4 +1,4 @@
-import React, { useCallback, useEffect, useState } from 'react';
+import React, { useCallback, useEffect, useRef, useState } from 'react';
 import {
   AlertTriangle,
   BarChart3,
@@ -16,6 +16,7 @@ import {
 } from 'lucide-react';
 import type { HeroSlide, Order, OrderStatus, Product, SalesAnalytics } from '../types/ezzic';
 import { formatIDR, getPaymentMethodLabel, getStatusLabel } from '../utils/commerce';
+import { ProductImageEditor, type ProductImageEditorHandle } from './ProductImageEditor';
 
 interface AdminDashboardProps {
   token: string;
@@ -63,6 +64,7 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({
   const [prodImage, setProdImage] = useState(PRESET_IMAGES[0].url);
   const [prodDesc, setProdDesc] = useState('');
   const [savingProduct, setSavingProduct] = useState(false);
+  const imageEditorRef = useRef<ProductImageEditorHandle | null>(null);
 
   const fetchOverview = useCallback(async () => {
     setLoading(true);
@@ -139,6 +141,9 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({
     e.preventDefault();
     setSavingProduct(true);
     try {
+      const finalImage = imageEditorRef.current
+        ? await imageEditorRef.current.resolveEditedImage()
+        : prodImage;
       const payload = {
         name: prodName,
         sku: prodSku,
@@ -146,7 +151,7 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({
         price: Number(prodPrice),
         costPrice: Number(prodCost),
         stock: Number(prodStock),
-        image: prodImage,
+        image: finalImage,
         description: prodDesc,
       };
       const url = editingProduct
@@ -846,20 +851,12 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({
                 </div>
               </div>
 
-              <div>
-                <label className="block text-xs text-neutral-300 mb-1">Pilih Foto Studio</label>
-                <select
-                  value={prodImage}
-                  onChange={(e) => setProdImage(e.target.value)}
-                  className="w-full h-10 px-3 bg-[#191919] border border-white/15 text-xs text-white"
-                >
-                  {PRESET_IMAGES.map((img) => (
-                    <option key={img.url} value={img.url}>
-                      {img.label}
-                    </option>
-                  ))}
-                </select>
-              </div>
+              <ProductImageEditor
+                ref={imageEditorRef}
+                value={prodImage}
+                presets={PRESET_IMAGES}
+                onChange={setProdImage}
+              />
 
               <div>
                 <label className="block text-xs text-neutral-300 mb-1">Deskripsi Produk</label>

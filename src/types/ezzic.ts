@@ -36,6 +36,8 @@ export interface Product {
   sizes: string[];
   colors: ColorVariant[];
   active: boolean;
+  rating?: number;
+  reviewCount?: number;
   featuredSlot?: 'fasion' | 'gamis-left' | 'gamis-right';
   createdAt: string;
 }

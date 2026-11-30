@@ -1,7 +1,7 @@
 import React, { useMemo, useState } from 'react';
-import { Search, ShoppingBag, SlidersHorizontal, X } from 'lucide-react';
+import { Search, ShoppingBag, SlidersHorizontal, Star, X } from 'lucide-react';
 import type { Product } from '../types/ezzic';
-import { formatIDR } from '../utils/commerce';
+import { formatIDR, normalizeRating } from '../utils/commerce';
 
 interface ProductsViewProps {
   products: Product[];
@@ -16,6 +16,7 @@ interface ProductsViewProps {
     colorHex: string,
     quantity: number
   ) => void;
+  onRateProduct?: (productId: string, stars: number) => void;
 }
 
 const CATEGORIES: Array<Product['category'] | 'Semua'> = [
@@ -33,6 +34,7 @@ export const ProductsView: React.FC<ProductsViewProps> = ({
   selectedProduct,
   onSelectProduct,
   onAddToCart,
+  onRateProduct,
 }) => {
   const [searchQuery, setSearchQuery] = useState('');
   const [sortBy, setSortBy] = useState<'featured' | 'price-asc' | 'price-desc'>('featured');
@@ -228,7 +230,38 @@ export const ProductsView: React.FC<ProductsViewProps> = ({
                           {product.name}
                         </h3>
                       </button>
-                      <p className="text-sm font-bold text-[#f7f1e1] mt-1 tabular-nums">
+
+                      {/* 5-Star Rating */}
+                      {(() => {
+                        const ratingVal = normalizeRating(product.rating);
+                        const filledCount = Math.round(ratingVal);
+                        return (
+                          <div
+                            className="flex items-center gap-1.5 mt-1.5"
+                            aria-label={`Rating ${ratingVal} dari 5 bintang`}
+                          >
+                            <div className="flex items-center gap-0.5">
+                              {[1, 2, 3, 4, 5].map((starIdx) => (
+                                <Star
+                                  key={starIdx}
+                                  className={`w-3.5 h-3.5 ${
+                                    starIdx <= filledCount
+                                      ? 'fill-[#f5b942] text-[#f5b942]'
+                                      : 'text-neutral-600'
+                                  }`}
+                                />
+                              ))}
+                            </div>
+                            <span className="text-[11px] font-semibold text-neutral-300 tabular-nums">
+                              {ratingVal.toFixed(1)}
+                              {typeof product.reviewCount === 'number' &&
+                                ` (${product.reviewCount})`}
+                            </span>
+                          </div>
+                        );
+                      })()}
+
+                      <p className="text-sm font-bold text-[#f7f1e1] mt-1.5 tabular-nums">
                         {formatIDR(product.price)}
                       </p>
                     </div>
@@ -306,6 +339,35 @@ export const ProductsView: React.FC<ProductsViewProps> = ({
                   >
                     <X className="w-5 h-5" />
                   </button>
+                </div>
+
+                <div className="flex flex-wrap items-center gap-2 mt-2">
+                  <div className="flex items-center gap-1">
+                    {[1, 2, 3, 4, 5].map((starIdx) => {
+                      const activeStars = Math.round(normalizeRating(selectedProduct.rating));
+                      return (
+                        <button
+                          key={starIdx}
+                          type="button"
+                          onClick={() => onRateProduct?.(selectedProduct.id, starIdx)}
+                          aria-label={`Beri rating ${starIdx} bintang`}
+                          className="p-0.5 cursor-pointer hover:scale-110 transition-transform"
+                        >
+                          <Star
+                            className={`w-4 h-4 ${
+                              starIdx <= activeStars
+                                ? 'fill-[#f5b942] text-[#f5b942]'
+                                : 'text-neutral-600'
+                            }`}
+                          />
+                        </button>
+                      );
+                    })}
+                  </div>
+                  <span className="text-xs text-neutral-300 tabular-nums">
+                    {normalizeRating(selectedProduct.rating).toFixed(1)} / 5.0 (
+                    {selectedProduct.reviewCount ?? 20} ulasan)
+                  </span>
                 </div>
 
                 <p className="text-2xl font-bold text-[#f7f1e1] mt-3 tabular-nums">

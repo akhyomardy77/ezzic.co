@@ -1,10 +1,12 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {
+  buildWhatsAppUrl,
   calculateCartTotals,
   canTransitionOrderStatus,
   computeSalesAnalytics,
   formatIDR,
+  normalizeRating,
   validateOrderPayload,
 } from './commerce';
 import type { Order, Product } from '../types/ezzic';
@@ -12,6 +14,21 @@ import type { Order, Product } from '../types/ezzic';
 test('formatIDR formats Indonesian Rupiah cleanly', () => {
   assert.equal(formatIDR(385000), 'Rp 385.000');
   assert.equal(formatIDR(0), 'Rp 0');
+});
+
+test('buildWhatsAppUrl normalizes Indonesian local numbers and encodes text', () => {
+  assert.equal(
+    buildWhatsAppUrl('0895341225238', 'Halo EZZIC'),
+    'https://wa.me/62895341225238?text=Halo%20EZZIC'
+  );
+  assert.equal(buildWhatsAppUrl('62895341225238', ''), 'https://wa.me/62895341225238');
+});
+
+test('normalizeRating defaults and clamps between 1 and 5', () => {
+  assert.equal(normalizeRating(undefined), 4.9);
+  assert.equal(normalizeRating(7), 5);
+  assert.equal(normalizeRating(0), 1);
+  assert.equal(normalizeRating(4.76), 4.8);
 });
 
 test('calculateCartTotals applies promo codes and free shipping threshold', () => {

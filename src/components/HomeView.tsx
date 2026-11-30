@@ -181,16 +181,13 @@ export const HomeView: React.FC<HomeViewProps> = ({
           ))}
         </div>
 
-        {/* Center Typography Overlay Preserved Exactly from home.html */}
+        {/* Center Typography Overlay */}
         <div className="absolute inset-x-0 top-[76px] sm:top-[104px] bottom-0 z-20 flex flex-col items-center justify-center pointer-events-none px-4 text-center">
-          <span className="font-display italic font-black text-[16px] sm:text-[23px] md:text-[26px] tracking-wider text-white/90 uppercase mb-1 drop-shadow">
-            EZZIC
-          </span>
           <div className="relative inline-block">
-            <h1 className="font-display text-[32px] sm:text-[54px] md:text-[68px] lg:text-[78px] text-white tracking-[-0.03em] leading-[0.95] drop-shadow-[0_4px_18px_rgba(0,0,0,0.65)]">
-              Moslem Wear
+            <h1 className="font-display italic text-[54px] sm:text-[82px] md:text-[104px] lg:text-[118px] text-white tracking-[0.02em] leading-[0.9] uppercase drop-shadow-[0_4px_18px_rgba(0,0,0,0.65)]">
+              EZZIC
             </h1>
-            <span className="font-script leading-none text-[38px] sm:text-[60px] md:text-[76px] lg:text-[88px] text-[#f5efe0] absolute -bottom-[28px] sm:-bottom-[44px] md:-bottom-[54px] left-[28px] sm:left-[48px] md:left-[64px] -rotate-[4deg] drop-shadow-[0_3px_12px_rgba(0,0,0,0.8)]">
+            <span className="font-script leading-none text-[42px] sm:text-[64px] md:text-[80px] lg:text-[94px] text-[#f5efe0] absolute -bottom-[32px] sm:-bottom-[48px] md:-bottom-[58px] left-[40px] sm:left-[70px] md:left-[96px] -rotate-[4deg] drop-shadow-[0_3px_12px_rgba(0,0,0,0.8)]">
               Style
             </span>
           </div>
