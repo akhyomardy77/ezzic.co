@@ -1,0 +1,16 @@
+{
+  "name": "EZZIC — Moslem Wear Style",
+  "short_name": "EZZIC",
+  "description": "Moslem Wear Style E-Commerce & Store Management Platform",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#1d1d1d",
+  "theme_color": "#1d1d1d",
+  "icons": [
+    {
+      "src": "/src/assets/images/product_fasion_koko_1795907585037.jpg",
+      "sizes": "512x512",
+      "type": "image/jpeg"
+    }
+  ]
+}

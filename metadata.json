@@ -1,0 +1,6 @@
+{
+  "name": "EZZIC — Moslem Wear Style",
+  "description": "Platform e-commerce dan manajemen bisnis Moslem Wear EZZIC yang responsif dengan pembayaran otomatis, notifikasi pelanggan real-time, login aman, dan analitik penjualan komprehensif.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

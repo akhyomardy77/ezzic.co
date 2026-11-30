@@ -1,0 +1,136 @@
+@import "tailwindcss";
+
+:root {
+  --bg-dark: #1d1d1d;
+  --cream: #f7f1e1;
+  --nav-match: #ffffff;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  padding: 0;
+  background-color: var(--bg-dark);
+  color: #ffffff;
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  overflow-x: hidden;
+}
+
+.font-logo {
+  font-family: 'Anton', sans-serif;
+}
+
+.font-script {
+  font-family: 'Great Vibes', cursive;
+}
+
+.font-display {
+  font-family: 'Montserrat', sans-serif;
+  font-weight: 900;
+}
+
+.font-mono-wide {
+  font-family: 'Space Mono', monospace;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Navbar backdrop matching white SVG navbar at scroll top */
+#navbar-backdrop {
+  background-color: var(--nav-match);
+  opacity: 1;
+  transition: opacity 0.3s ease;
+}
+
+#navbar-backdrop.scrolled {
+  opacity: 0;
+  pointer-events: none;
+}
+
+.nav-surface-wrap {
+  transition: backdrop-filter 0.3s ease, background-color 0.3s ease;
+}
+
+.nav-surface-wrap.is-blurred {
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+}
+
+.nav-surface-wrap.is-blurred .nav-poly {
+  fill: rgba(255, 255, 255, 0.78);
+}
+
+/* Diagonal Striped Ticker / Divider Bar */
+.striped-divider {
+  height: 22px;
+  width: 100%;
+  background: repeating-linear-gradient(
+    -60deg,
+    var(--cream) 0px,
+    var(--cream) 11px,
+    #191919 11px,
+    #191919 22px
+  );
+  border-top: 2px solid #141414;
+  border-bottom: 2px solid #141414;
+}
+
+/* Static Diagonal Striped Square */
+.striped-square {
+  background: repeating-linear-gradient(
+    45deg,
+    #ffffff 0px,
+    #ffffff 6.5px,
+    #181818 6.5px,
+    #181818 13px
+  );
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.45);
+}
+
+/* Custom Image Upload Overlay */
+.img-slot-wrapper {
+  position: relative;
+  overflow: hidden;
+}
+
+.img-upload-trigger {
+  opacity: 0;
+  transition: opacity 0.25s ease, transform 0.25s ease;
+}
+
+.img-slot-wrapper:hover .img-upload-trigger,
+.img-slot-wrapper:focus-within .img-upload-trigger {
+  opacity: 1;
+}
+
+/* Bottom fade on white-background studio cards matching original HTML */
+.card-bottom-fade::after {
+  content: '';
+  position: absolute;
+  inset-inline: 0;
+  bottom: 0;
+  height: 44%;
+  background: linear-gradient(
+    to top,
+    rgba(255, 255, 255, 0.94) 0%,
+    rgba(255, 255, 255, 0.45) 55%,
+    transparent 100%
+  );
+  pointer-events: none;
+  z-index: 1;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
